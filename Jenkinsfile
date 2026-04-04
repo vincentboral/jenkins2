@@ -13,7 +13,10 @@ pipeline {
         stage('Unit Tests') {
             steps {
                 echo "Running unit tests in ${env.BRANCH_NAME} branch"
-                sh 'mvn clean test'
+                sh '''
+                cd javaapp-pipeline
+                mvn clean test
+                '''
             }
         }
 
@@ -23,7 +26,10 @@ pipeline {
             }
             steps {
                 echo "Building in main branch"
-                sh 'mvn clean package'
+                sh '''
+                 cd javaapp-pipeline
+                 mvn clean package
+                 '''
             }
         }
 
@@ -36,6 +42,7 @@ pipeline {
 
                 dir('target') {
                     sh '''
+                    cd javaapp-pipeline/target
                     if pgrep -f "java -jar java-sample-21-1.0.0.jar" > /dev/null; then
                         pkill -f "java -jar java-sample-21-1.0.0.jar"
                         echo "App was running and has been killed."
