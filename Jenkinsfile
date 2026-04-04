@@ -22,7 +22,7 @@ pipeline {
 
         stage('Build') {
             when {
-                branch 'main'
+                branch 'master'
             }
             steps {
                 echo "Building in main branch"
@@ -35,7 +35,7 @@ pipeline {
 
         stage('Deploy') {
             when {
-                branch 'main'
+                branch 'master'
             }
             steps {
                 echo "Deploying app from main branch"
