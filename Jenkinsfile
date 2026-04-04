@@ -39,8 +39,6 @@ pipeline {
             }
             steps {
                 echo "Deploying app from main branch"
-
-                dir('target') {
                     sh '''
                     cd javaapp-pipeline/target
                     if pgrep -f "java -jar java-sample-21-1.0.0.jar" > /dev/null; then
@@ -52,7 +50,7 @@ pipeline {
 
                     JENKINS_NODE_COOKIE=dontKillMe nohup java -jar java-sample-21-1.0.0.jar > app.log 2>&1 &
                     '''
-                }
+                
             }
         }
     }
